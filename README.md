@@ -4,9 +4,9 @@
 
 1. Возьмите из [демонстрации к лекции готовый код](https://github.com/netology-code/ter-homeworks/tree/main/04/demonstration1) для создания ВМ с помощью remote модуля.
 2. Создайте 1 ВМ, используя данный модуль. В файле cloud-init.yml необходимо использовать переменную для ssh ключа вместо хардкода. Передайте ssh-ключ в функцию template_file в блоке vars ={} .
-Воспользуйтесь [**примером**](https://grantorchard.com/dynamic-cloudinit-content-with-terraform-file-templates/). Обратите внимание что ssh-authorized-keys принимает в себя список, а не строку!
-3. Добавьте в файл cloud-init.yml установку nginx.
-4. Предоставьте скриншот подключения к консоли и вывод команды ```sudo nginx -t```.
+Воспользуйтесь [**примером**](https://oneuptime.com/blog/post/2026-03-02-how-to-use-cloud-init-with-terraform-for-ubuntu-provisioning/view). Обратите внимание что ssh-authorized-keys принимает в себя список, а не строку!
+5. Добавьте в файл cloud-init.yml установку nginx.
+6. Предоставьте скриншот подключения к консоли и вывод команды ```sudo nginx -t```.
 
 ![](pic/terraform-04-1-vm.png)  
 
