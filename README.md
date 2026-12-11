@@ -194,7 +194,3 @@ terraform import 'module.network.yandex_vpc_subnet.develop ' e9bj9po0gg05kut3eu8
 
 <img width="1346" height="702" alt="3-5" src="https://github.com/user-attachments/assets/4804ae5d-e1f7-4d2e-90a5-35708f75ea7e" />
 
-   
-Приложите список выполненных команд и скриншоты процессы.
-
-[Домашнее задание 4 в gitHub](https://github.com/DorozhkinAS/HW-12-Prodvinutie_Metodi_Raboti_s_Terraform-01/edit/main/README.md)
