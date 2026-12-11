@@ -180,20 +180,21 @@ terraform state rm 'module.test-vm'
 terraform import 'module.test-vm.yandex_compute_instance.vm[0]' fhms0kbhl1rs46vuoan2 #<VM.ID>
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.4.png)
+<img width="1337" height="684" alt="3-3" src="https://github.com/user-attachments/assets/dcaa2477-d889-4df7-be22-41a447452f2d" />
 
 ```
 terraform import 'module.network.yandex_vpc_network.develop' enpes5n3j2ifjs92gj4b  #<VM.ID>
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.5.png)
+<img width="1345" height="703" alt="3-4" src="https://github.com/user-attachments/assets/04fb84ee-5e90-4413-86eb-b97af9ddbd4d" />
 
 ```
 terraform import 'module.network.yandex_vpc_subnet.develop ' e9bj9po0gg05kut3eu89  #<VM.ID>
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.6.png)
+<img width="1346" height="702" alt="3-5" src="https://github.com/user-attachments/assets/4804ae5d-e1f7-4d2e-90a5-35708f75ea7e" />
+
    
 Приложите список выполненных команд и скриншоты процессы.
 
-[Домашнее задание 4 в git](https://github.com/teplodizain/teplodizain/tree/main/terraform/04/demonstration1)
+[Домашнее задание 4 в git](https://github.com/DorozhkinAS/HW-12-Prodvinutie_Metodi_Raboti_s_Terraform-01/edit/main/README.md)
