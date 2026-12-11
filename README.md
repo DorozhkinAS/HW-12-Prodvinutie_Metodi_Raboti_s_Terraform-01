@@ -4,11 +4,41 @@
 
 1. Возьмите из [демонстрации к лекции готовый код](https://github.com/netology-code/ter-homeworks/tree/main/04/demonstration1) для создания ВМ с помощью remote модуля.
 2. Создайте 1 ВМ, используя данный модуль. В файле cloud-init.yml необходимо использовать переменную для ssh ключа вместо хардкода. Передайте ssh-ключ в функцию template_file в блоке vars ={} .
-Воспользуйтесь [**примером**](https://oneuptime.com/blog/post/2026-03-02-how-to-use-cloud-init-with-terraform-for-ubuntu-provisioning/view). Обратите внимание что ssh-authorized-keys принимает в себя список, а не строку!
-5. Добавьте в файл cloud-init.yml установку nginx.
-6. Предоставьте скриншот подключения к консоли и вывод команды ```sudo nginx -t```.
 
-![](pic/terraform-04-1-vm.png)  
+### Ответ
+
+```
+variable "ssh-authorized-keys" {
+  description = "ssh"
+  type        = list(string)
+  default     = ["~/.ssh/id_rsa.pub"]
+}
+```
+   
+Воспользуйтесь [**примером**](https://oneuptime.com/blog/post/2026-03-02-how-to-use-cloud-init-with-terraform-for-ubuntu-provisioning/view). Обратите внимание что ssh-authorized-keys принимает в себя список, а не строку!
+3. Добавьте в файл cloud-init.yml установку nginx.
+
+### Ответ
+
+```
+#cloud-config
+users:
+  - name: ubuntu
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - ${ssh-authorized-keys} 
+package_update: true
+package_upgrade: false
+packages:
+ - vim
+ - nginx
+```
+
+4. Предоставьте скриншот подключения к консоли и вывод команды ```sudo nginx -t```.
+
+<img width="536" height="138" alt="11111" src="https://github.com/user-attachments/assets/6decb5a7-1bfe-4787-8315-e88128c5a598" />
 
 ------
 ### Задание 2
