@@ -88,7 +88,7 @@ variable "cidr" {
 
 ### Ответ 
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.3.png)
+<img width="347" height="98" alt="image" src="https://github.com/user-attachments/assets/ff94079a-8e10-441a-adc1-7b4d165c0cb5" />
 
 4. Замените ресурсы yandex_vpc_network и yandex_vpc_subnet созданным модулем. Не забудьте передать необходимые параметры сети из модуля vpc в модуль с виртуальной машиной.
 
@@ -119,15 +119,15 @@ module "test-vm" {
 
 ### Ответ 
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.5.png)
+<img width="350" height="101" alt="image" src="https://github.com/user-attachments/assets/4a3dd40a-a871-4166-b775-e80ddd16bc34" />
+
 
 6. Сгенерируйте документацию к модулю с помощью terraform-docs.
 
 ### Ответ 
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.6.png)
- 
- 
+<img width="1350" height="628" alt="image" src="https://github.com/user-attachments/assets/3fada13d-162e-4347-8c25-44cf262dc444" />
+
 Пример вызова
 
 ```
@@ -148,7 +148,8 @@ module "vpc_dev" {
 terraform state list
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.7.png)
+<img width="656" height="114" alt="3 — копия" src="https://github.com/user-attachments/assets/05fce26d-47e3-483e-b24f-629053810937" />
+
 
 2. Полностью удалите из стейта модуль vpc.
  
@@ -158,7 +159,7 @@ terraform state list
 terraform state rm 'module.network'
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.3.png)
+<img width="759" height="79" alt="3-1" src="https://github.com/user-attachments/assets/8d619776-34e1-466e-908b-fed4f1cad895" />
 
 3. Полностью удалите из стейта модуль vm.
 
@@ -168,7 +169,8 @@ terraform state rm 'module.network'
 terraform state rm 'module.test-vm'
 ```
 
-![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.1.png)
+<img width="591" height="110" alt="3-2" src="https://github.com/user-attachments/assets/aa2c49cb-f117-49fe-a6f5-9ac84bab8ed5" />
+
 
 4. Импортируйте всё обратно. Проверьте terraform plan. Изменений быть не должно.
 
