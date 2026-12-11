@@ -41,202 +41,157 @@ packages:
 <img width="536" height="138" alt="11111" src="https://github.com/user-attachments/assets/6decb5a7-1bfe-4787-8315-e88128c5a598" />
 
 ------
+
 ### Задание 2
 
-1. Напишите локальный модуль vpc, который будет создавать 2 ресурса: **одну** сеть и **одну** подсеть в зоне, объявленной при вызове модуля. например: ```ru-central1-a```.
-2. Модуль должен возвращать значения vpc.id и subnet.id
-3. Замените ресурсы yandex_vpc_network и yandex_vpc_subnet, созданным модулем.
-4. Сгенерируйте документацию к модулю с помощью terraform-docs.    
- 
-Ссылка на модуль [vpc](/assets/terraform-04-advanced-working-methods/src_1/vpc//main.tf)  
-Ссылка на [main.tf](/assets/terraform-04-advanced-working-methods/src_1/main.tf)   
-Ссылка на [README](/assets//terraform-04-advanced-working-methods/src_1/vpc/README.md)  
+1. Напишите локальный модуль vpc, который будет создавать 2 ресурса: **одну** сеть и **одну** подсеть в зоне, объявленной при вызове модуля, например: ```ru-central1-a```.
 
----
-### Задание 3
-1. Выведите список ресурсов в стейте.  
-```sh
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform state list
-data.template_file.cloudinit
-module.test-vm.data.yandex_compute_image.my_image
-module.test-vm.yandex_compute_instance.vm[0]
-module.vpc_dev.yandex_vpc_network.develop
-module.vpc_dev.yandex_vpc_subnet.develop
+### Ответ 
+
 ```
-2. Удалите из стейта модуль vpc.
-```sh
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform state rm "module.vpc_dev.yandex_vpc_network.develop"
-Removed module.vpc_dev.yandex_vpc_network.develop
-Successfully removed 1 resource instance(s).
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform state rm "module.vpc_dev.yandex_vpc_subnet.develop" 
-Removed module.vpc_dev.yandex_vpc_subnet.develop
-Successfully removed 1 resource instance(s).
+
+resource "yandex_vpc_network" "develop" {
+  name = var.env_name
+}
+
+resource "yandex_vpc_subnet" "develop" {
+  name           = "${var.env_name}-${var.zone}"
+  zone           = var.zone
+  network_id     = yandex_vpc_network.develop.id
+  v4_cidr_blocks = [var.cidr]
+}
+
 ```
-3. Импортируйте его обратно. Проверьте terraform plan - изменений быть не должно.
-Приложите список выполненных команд и вывод.
-```sh
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform import "module.vpc_dev.yandex_vpc_network.develop" enpno4bepjcvji48uj1j      
-data.template_file.cloudinit: Reading...
-data.template_file.cloudinit: Read complete after 0s [id=816b655432a677c121d6deb4a0156b06c36014aeef6e39cedc68f2acb7d6b98c]
-module.vpc_dev.yandex_vpc_network.develop: Importing from ID "enpno4bepjcvji48uj1j"...
-module.test-vm.data.yandex_compute_image.my_image: Reading...
-module.vpc_dev.yandex_vpc_network.develop: Import prepared!
-  Prepared yandex_vpc_network for import
-module.vpc_dev.yandex_vpc_network.develop: Refreshing state... [id=enpno4bepjcvji48uj1j]
-module.test-vm.data.yandex_compute_image.my_image: Read complete after 0s [id=fd852pbtueis1q0pbt4o]
 
-Import successful!
+2. Вы должны передать в модуль переменные с названием сети, zone и v4_cidr_blocks.
 
-The resources that were imported are shown above. These resources are now in
-your Terraform state and will henceforth be managed by Terraform.
+### Ответ 
 
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform import "module.vpc_dev.yandex_vpc_subnet.develop" e9beha0h8tdn06m8lju4       
-data.template_file.cloudinit: Reading...
-data.template_file.cloudinit: Read complete after 0s [id=816b655432a677c121d6deb4a0156b06c36014aeef6e39cedc68f2acb7d6b98c]
-module.test-vm.data.yandex_compute_image.my_image: Reading...
-module.vpc_dev.yandex_vpc_subnet.develop: Importing from ID "e9beha0h8tdn06m8lju4"...
-module.vpc_dev.yandex_vpc_subnet.develop: Import prepared!
-  Prepared yandex_vpc_subnet for import
-module.vpc_dev.yandex_vpc_subnet.develop: Refreshing state... [id=e9beha0h8tdn06m8lju4]
-module.test-vm.data.yandex_compute_image.my_image: Read complete after 1s [id=fd852pbtueis1q0pbt4o]
-
-Import successful!
-
-The resources that were imported are shown above. These resources are now in
-your Terraform state and will henceforth be managed by Terraform.
-PS 
-D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform plan
-data.template_file.cloudinit: Reading...
-data.template_file.cloudinit: Read complete after 0s [id=816b655432a677c121d6deb4a0156b06c36014aeef6e39cedc68f2acb7d6b98c]
-module.test-vm.data.yandex_compute_image.my_image: Reading...
-module.vpc_dev.yandex_vpc_network.develop: Refreshing state... [id=enpno4bepjcvji48uj1j]
-module.test-vm.data.yandex_compute_image.my_image: Read complete after 0s [id=fd852pbtueis1q0pbt4o]
-module.vpc_dev.yandex_vpc_subnet.develop: Refreshing state... [id=e9beha0h8tdn06m8lju4]
-module.test-vm.yandex_compute_instance.vm[0]: Refreshing state... [id=fhmvde3847dq3rd6rj4k]
-
-No changes. Your infrastructure matches the configuration.
-
-Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
 ```
-## Дополнительные задания (со звездочкой*)
+variable "env_name" {
+  type    = string
+  description = "name"
+}
 
-**Настоятельно рекомендуем выполнять все задания под звёздочкой.**   Их выполнение поможет глубже разобраться в материале.   
-Задания под звёздочкой дополнительные (необязательные к выполнению) и никак не повлияют на получение вами зачета по этому домашнему заданию. 
+variable "zone" {
+  type    = string
+  description = "zone"
+}
 
----
-### Задание 4*
+variable "cidr" {
+  type    = string
+  description = "CIDR"
+}
+```
 
-1. Измените модуль vpc так, чтобы он мог создать подсети во всех зонах доступности, переданных в переменной типа list(object) при вызове модуля.  
+3. Модуль должен возвращать в root module с помощью output информацию о yandex_vpc_subnet. Пришлите скриншот информации из terraform console о своем модуле. Пример: > module.vpc_dev
+
+### Ответ 
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.3.png)
+
+4. Замените ресурсы yandex_vpc_network и yandex_vpc_subnet созданным модулем. Не забудьте передать необходимые параметры сети из модуля vpc в модуль с виртуальной машиной.
+
+### Ответ 
+
+```
+module "test-vm" {
+  source          = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
+  env_name        = "develop"
+  network_id      = module.network.vpc_network  
+  subnet_zones    = ["ru-central1-a"]
+  subnet_ids      = [ module.network.vpc_subnet ]
+  instance_name   = "web"
+  instance_count  = 1
+  image_family    = "ubuntu-2004-lts"
+  public_ip       = true
   
-Ссылка на модуль [vpc_2](/assets/terraform-04-advanced-working-methods/src_1/vpc_2/main.tf)  
+  metadata = {
+      user-data          = data.template_file.cloudinit.rendered #Р”Р»СЏ РґРµРјРѕРЅСЃС‚СЂР°С†РёРё в„–3
+      serial-port-enable = 1
+  }
 
-![](pic/terraform-04-4-subnets.png)  
+}
 
-
-<details>
-<summary>Листинг команд</summary>
-
-```sh
-PS D:\projects\devops-netology\assets\terraform-04-advanced-working-methods\src_1> terraform apply -target module.vpc_prod
-
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
-  + create
-
-Terraform will perform the following actions:
-
-  # module.vpc_prod.yandex_vpc_network.develop will be created
-  + resource "yandex_vpc_network" "develop" {
-      + created_at                = (known after apply)
-      + default_security_group_id = (known after apply)
-      + folder_id                 = (known after apply)
-      + id                        = (known after apply)
-      + labels                    = (known after apply)
-      + name                      = "production"
-      + subnet_ids                = (known after apply)
-    }
-
-  # module.vpc_prod.yandex_vpc_subnet.develop[0] will be created
-  + resource "yandex_vpc_subnet" "develop" {
-      + created_at     = (known after apply)
-      + folder_id      = (known after apply)
-      + id             = (known after apply)
-      + labels         = (known after apply)
-      + name           = "production-ru-central1-a"
-      + network_id     = (known after apply)
-      + v4_cidr_blocks = [
-          + "10.0.1.0/24",
-        ]
-      + v6_cidr_blocks = (known after apply)
-      + zone           = "ru-central1-a"
-    }
-
-  # module.vpc_prod.yandex_vpc_subnet.develop[1] will be created
-  + resource "yandex_vpc_subnet" "develop" {
-      + created_at     = (known after apply)
-      + folder_id      = (known after apply)
-      + id             = (known after apply)
-      + labels         = (known after apply)
-      + name           = "production-ru-central1-b"
-      + network_id     = (known after apply)
-      + v4_cidr_blocks = [
-          + "10.0.2.0/24",
-        ]
-      + v6_cidr_blocks = (known after apply)
-      + zone           = "ru-central1-b"
-    }
-
-  # module.vpc_prod.yandex_vpc_subnet.develop[2] will be created
-  + resource "yandex_vpc_subnet" "develop" {
-      + created_at     = (known after apply)
-      + folder_id      = (known after apply)
-      + id             = (known after apply)
-      + labels         = (known after apply)
-      + name           = "production-ru-central1-c"
-      + network_id     = (known after apply)
-      + v4_cidr_blocks = [
-          + "10.0.3.0/24",
-        ]
-      + v6_cidr_blocks = (known after apply)
-      + zone           = "ru-central1-c"
-    }
-
-Plan: 4 to add, 0 to change, 0 to destroy.
-╷
-│ Warning: Resource targeting is in effect
-│
-│ You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.
-│
-│ The -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error  
-│ message.
-╵
-
-Do you want to perform these actions?
-  Terraform will perform the actions described above.
-  Only 'yes' will be accepted to approve.
-
-  Enter a value: yes
-
-module.vpc_prod.yandex_vpc_network.develop: Creating...
-module.vpc_prod.yandex_vpc_network.develop: Creation complete after 1s [id=enpu832gt1quqh18t4v1]
-module.vpc_prod.yandex_vpc_subnet.develop[0]: Creating...
-module.vpc_prod.yandex_vpc_subnet.develop[1]: Creating...
-module.vpc_prod.yandex_vpc_subnet.develop[2]: Creating...
-module.vpc_prod.yandex_vpc_subnet.develop[1]: Creation complete after 1s [id=e2lnd0vlh9mbsdmrg43b]
-module.vpc_prod.yandex_vpc_subnet.develop[2]: Creation complete after 1s [id=b0cveavh8aspedmdec8g]
-module.vpc_prod.yandex_vpc_subnet.develop[0]: Creation complete after 2s [id=e9btl1k6k6u4ptd4ahhm]
-╷
-│ Warning: Applied changes may be incomplete
-│
-│ The plan was created with the -target option in effect, so some changes requested in the configuration may have been ignored and the output values may not be fully updated. Run the following command to     
-│ verify that no other changes are pending:
-│     terraform plan
-│
-│ Note that the -target option is not suitable for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it   
-│ as part of an error message.
-╵
-
-Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
 ```
-</details>
 
-----
+5. Откройте terraform console и предоставьте скриншот содержимого модуля. Пример: > module.vpc_dev.
+
+### Ответ 
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.5.png)
+
+6. Сгенерируйте документацию к модулю с помощью terraform-docs.
+
+### Ответ 
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.6.png)
+ 
+ 
+Пример вызова
+
+```
+module "vpc_dev" {
+  source       = "./vpc"
+  env_name     = "develop"
+  zone = "ru-central1-a"
+  cidr = "10.0.1.0/24"
+}
+```
+
+### Задание 3
+1. Выведите список ресурсов в стейте.
+
+### Ответ
+
+```
+terraform state list
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.2.7.png)
+
+2. Полностью удалите из стейта модуль vpc.
+ 
+### Ответ
+
+```
+terraform state rm 'module.network'
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.3.png)
+
+3. Полностью удалите из стейта модуль vm.
+
+### Ответ
+
+```
+terraform state rm 'module.test-vm'
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.1.png)
+
+4. Импортируйте всё обратно. Проверьте terraform plan. Изменений быть не должно.
+
+### Ответ
+
+```
+terraform import 'module.test-vm.yandex_compute_instance.vm[0]' fhms0kbhl1rs46vuoan2 #<VM.ID>
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.4.png)
+
+```
+terraform import 'module.network.yandex_vpc_network.develop' enpes5n3j2ifjs92gj4b  #<VM.ID>
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.5.png)
+
+```
+terraform import 'module.network.yandex_vpc_subnet.develop ' e9bj9po0gg05kut3eu89  #<VM.ID>
+```
+
+![](https://github.com/teplodizain/-Terraform/blob/main/jpg/terraform/terraform_4.3.6.png)
+   
+Приложите список выполненных команд и скриншоты процессы.
+
+[Домашнее задание 4 в git](https://github.com/teplodizain/teplodizain/tree/main/terraform/04/demonstration1)
